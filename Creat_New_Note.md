@@ -31,6 +31,8 @@ sequenceDiagram
 
     browser->>server: GET /data.json
     activate server
+
+    The end
     server-->>browser: JSON containing all notes
     deactivate server
 
