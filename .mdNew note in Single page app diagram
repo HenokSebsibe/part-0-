@@ -1,0 +1,11 @@
+    note right of browser: The user types a note and clicks the Submit button
+    note right of browser: The JavaScript event handler blocks the default form submit (e.preventDefault())
+    note right of browser: The script dynamically updates the DOM to display the new note immediately
+
+    browser->>server: POST https://studies.cs.helsinki.fi/exampleapp/new_note_spa
+    activate server
+    note over browser,server: Payload: { "content": "Your note text", "date": "2026-06-29..." }
+    server-->>browser: HTTP STATUS 201 Created
+    deactivate server
+
+    note right of browser: The server confirms creation; no further redirects or reloads occur
